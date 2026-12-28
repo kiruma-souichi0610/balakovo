@@ -97,9 +97,14 @@ body:has(.expanded){overflow:hidden}
 @media(max-width:530px){.ticketTools .action{padding:14px}.roomBar #mode{max-width:52%;padding:10px}.roomList button{font-size:13px}.intro p{font-size:15px}.stage .tools{right:3%}nav{gap:10px}.roomLine p{margin:0 0 8px}.roomLine{padding-top:16px}.control{gap:10px}}
 @media(max-width:360px){.roomBar .round{min-width:40px}.roomBar #mode,.roomBar #badge{font-size:12px}.roomBar #badge{padding:8px}.roomList button{font-size:12px}nav{gap:8px;font-size:11.5px}.intro p{font-size:14px}.ticketTools .action{padding:13px 10px}.ticketTools,.ticketTools .action{font-size:12px}}
 @media(max-height:500px){dialog[open]{padding:10px 18px;max-height:98dvh}dialog .row:last-child{padding-top:5px;margin-top:4px}dialog h2{font-size:28px;margin-top:8px}}
+.control button:disabled{opacity:1;color:inherit;text-decoration:none;cursor:default}
+.control button:nth-child(2){min-width:132px}
+#souvenir small:last-child{display:block;max-width:380px;line-height:1.55}
+@media(min-width:851px){nav a[href="#souvenir"]{display:inline-flex}}
+@media(max-width:850px){nav a[href="#souvenir"]{display:none}}
 </style>
-<main id="top"><header><div class="logo"><svg viewBox="0 0 50 42" fill="currentColor" aria-hidden="true"><path d="M1 0l21 8v33L1 33zm48 0L28 8v33l21-8z"/><path stroke="#f5f1e7" stroke-width="2" d="M8 1v36M15 4v36M35 4v36M42 1v36"/></svg><b>Балаково<br>1967 — 2027</b></div><nav><button onclick="show(0)">Хроника</button><a href="#inside">Залы</a><a href="#prints">Афиши</a><button onclick="show(4)">О выставке →</button></nav></header>
-<div class="hero"><div class="intro"><div class="label">К 60-летию дворца &nbsp; / &nbsp; 29.04.2027</div><h1>Дворец<br><i>культуры</i></h1><p>От первого сезона до юбилея.<br>Четыре истории и три взгляда на сцену.</p><button class="action" onclick="show(0)">Начать экскурсию <span>→</span></button></div>
+<main id="top"><header><div class="logo"><svg viewBox="0 0 50 42" fill="currentColor" aria-hidden="true"><path d="M1 0l21 8v33L1 33zm48 0L28 8v33l21-8z"/><path stroke="#f5f1e7" stroke-width="2" d="M8 1v36M15 4v36M35 4v36M42 1v36"/></svg><b>Балаково<br>1967 — 2027</b></div><nav><button onclick="show(0)">Хроника</button><a href="#inside">Залы</a><a href="#prints">Афиши</a><a href="#souvenir">Билет</a><button onclick="show(4)">О выставке →</button></nav></header>
+<div class="hero"><div class="intro"><div class="label">К 60-летию дворца &nbsp; / &nbsp; 29.04.2027</div><h1>Дворец<br><i>культуры</i></h1><p>От первого сезона до юбилея.<br>Пройдите от фойе до сцены<br>и сохраните сувенирный билет.</p><button class="action" onclick="show(0)">Начать экскурсию <span>→</span></button></div>
 <div class="stage"><div class="sun"></div><canvas aria-label="Художественная модель дворца. Поворачивайте стрелками клавиатуры" tabindex="0"></canvas><div class="tools"><button id="light" class="round" aria-label="Вечерняя подсветка" aria-pressed="false" title="День и вечер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18Z" fill="currentColor"/></svg></button><button id="zoom" class="round" aria-label="Увеличить макет" aria-pressed="false" title="Масштаб">+</button></div><div class="control"><button class="round" onclick="turn(-.23)" aria-label="Повернуть влево">←</button><button onclick="angle=0;enlarge(false)" title="Вернуть исходный ракурс">Сбросить ракурс</button><button class="round" onclick="turn(.23)" aria-label="Повернуть вправо">→</button></div></div></div>
 <section aria-label="Хроника"><button onclick="show(0)"><strong>1967</strong>Открытие дворца</button><button onclick="show(1)"><strong>11</strong>Коллективов в первый год</button><button onclick="show(2)"><strong>2022</strong>Два юбилея</button><button onclick="show(3)"><strong>2027</strong>Шесть десятилетий</button></section>
 <div id="inside">
@@ -118,9 +123,9 @@ body:has(.expanded){overflow:hidden}
 <div id="souvenir">
 <div><div class="label">На память · 1967 — 2027</div><h2>Билет <i>в первый сезон</i></h2>
 <p>Выбранная афиша станет рисунком на билете. Можно подписать его для себя или подарить тому, с кем хочется сходить в театр.</p>
-<label for="guest">Для кого <small> · по желанию</small></label>
-<input id="guest" maxlength="32" autocomplete="off" placeholder="Например, для бабушки">
-<small>Подпись остаётся на вашем устройстве.</small></div>
+<label for="guest">Подпись на билете <small> · по желанию</small></label>
+<input id="guest" maxlength="32" autocomplete="off" placeholder="Любимой бабушке">
+<small>Подпись остаётся на вашем устройстве. QR-код на билете ведёт на выставку.</small></div>
 <div class="souvenirArt"><canvas id="ticket" width="1600" height="760" role="img" aria-label="Сувенирный билет"></canvas><div class="ticketTools">
 <a href="#prints">Сменить афишу ↑</a><button type="button" class="action" onclick="saveTicket()">Скачать билет ↓</button></div></div>
 </div>
@@ -132,17 +137,20 @@ const chapters=[
 ['29 апреля 1967','Дворец для города','Весной в Балакове открылся Дворец культуры комбината химического волокна. Представьте первый сезон. В одном здании нужно было найти место для оркестра, актёров с куклами и даже любителей кино.','Каким был первый год за этими окнами?'],
 ['Первый сезон','Одиннадцать коллективов','Для тех, кто хотел играть на сцене, открылись народный драматический театр, коллектив «Пионер» и кукольный театр. Музыкантов ждали хор русской песни, эстрадный коллектив и два оркестра — духовой и народных инструментов.','А ещё здесь можно было танцевать, рисовать, проявлять фотографии и снимать своё кино. Вместе с танцевальным коллективом и тремя студиями получилось ровно одиннадцать.'],
 ['2022','Два юбилея','В 2022 году дворцу исполнилось 55 лет, а ансамблю народного танца «Радость» — 50. Его основала Нина Климчук в 1972 году.','Первые 25 лет танцоры занимались во Дворце культуры строителей. В 1997 году они переехали в городской дворец. В год своего полувекового юбилея ансамбль попал на областную Доску почёта.'],
-['29 апреля 2027','Шесть десятилетий','В этот день исполнится 60 лет со дня открытия дворца. Что осталось у вас от первого выступления или похода на концерт? Билет, снимок в фойе, знакомая мелодия?','Следующая часть выставки — прогулка по воображаемому дворцу. Начните в фойе, займите место в партере, а затем выйдите к зрителям.'],
+['29 апреля 2027','Шесть десятилетий','29 апреля 2027 года — 60-летие дворца. Что осталось у вас от первого выступления или похода на концерт? Билет, снимок в фойе, знакомая мелодия?','Следующая часть выставки — прогулка по воображаемому дворцу. Начните в фойе, займите место в партере, а затем выйдите к зрителям.'],
 ['KIRUMA / Балаково','О выставке','Независимый проект KIRUMA к 60-летию Дворца культуры в Балакове. Фасад стилизован по фотографиям. Интерьеры и афиши созданы для выставки. Их облик — художественный вымысел.','<a href="https://dk-balakovo.ru/about" target="_blank" rel="noopener">История дворца и фотографии фасада →</a><a href="https://dk-balakovo.ru/dance" target="_blank" rel="noopener">Ансамбль «Радость» на сайте дворца →</a>']];
 const box=document.querySelector('dialog'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
-function goInside(){box.close();selectRoom(0);document.querySelector('#inside').scrollIntoView();mode.focus({preventScroll:true})}
-function show(n){let [year,title,a,b]=chapters[n];document.querySelector('#number').textContent=(n<4?'0'+(n+1)+' / 04 · ':'')+year;box.querySelector('h2').textContent=title;box.querySelector('article').innerHTML=(n<4?banner(n):'')+'<p>'+a+'</p><p>'+b+'</p>';prev.textContent=n&&n<4?'← Назад':'Закрыть';next.textContent=n<3?'Дальше →':n===3?'В фойе →':'Начать →';prev.onclick=()=>n&&n<4?show(n-1):box.close();next.onclick=()=>n===3?goInside():show((n+1)%5);if(!box.open)box.showModal();box.querySelector('.story').scrollTop=0;box.querySelector('.round').focus()}
+function goInside(){box.close();selectRoom(0);document.querySelector('#inside').scrollIntoView();(mode.disabled?expand:mode).focus({preventScroll:true})}
+function show(n){let [year,title,a,b]=chapters[n];document.querySelector('#number').textContent=(n<4?'0'+(n+1)+' / 04 · ':'')+year;box.querySelector('h2').textContent=title;box.querySelector('article').innerHTML=(n<4?banner(n):'')+'<p>'+a+'</p><p>'+b+'</p>';prev.textContent=n&&n<4?'← Назад':'Закрыть';next.textContent=n<3?'Дальше →':n===3?'В фойе →':'Начать →';prev.onclick=()=>n&&n<4?show(n-1):box.close();next.onclick=()=>n===3?goInside():show((n+1)%5);if(!box.open){box.showModal();box.querySelector('.story').focus({preventScroll:true})}box.querySelector('.story').scrollTop=0}
 const canvas=document.querySelector('.stage canvas'),c=canvas.getContext('2d');let angle=0,drag=null,night=false,big=false;
 const light=document.querySelector('#light'),zoom=document.querySelector('#zoom');
 light.onclick=()=>{night=!night;document.body.classList.toggle('night',night);light.setAttribute('aria-pressed',night);draw()};
 function enlarge(value){big=value;zoom.textContent=big?'−':'+';zoom.setAttribute('aria-label',big?'Уменьшить макет':'Увеличить макет');zoom.setAttribute('aria-pressed',big);draw()}
 zoom.onclick=()=>enlarge(!big);
 function draw(){
+const reset=document.querySelector('.control button:nth-child(2)');
+reset.textContent=angle||big?'Сбросить ракурс':'Потяните макет';
+reset.disabled=!(angle||big);
 let w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2),s=Math.min(w/810,h/615)*d*(big?1.14:1);
 canvas.width=w*d;canvas.height=h*d;c.setTransform(s,0,0,s,w*d*.5,h*d*.54);
 let a=.31+angle,C=Math.cos(a),S=Math.sin(a);
@@ -231,7 +239,7 @@ default:return path('M-4 -120H9L15 0L115 95H-115L-14 0Z',A)+dot(0,44,26,B)+repea
 }}
 function banner(n){return '<svg aria-hidden="true" viewBox="0 0 450 100"><path fill="'+ink+'" d="M0 0h450v100H0z"/>'+repeat(5,i=>'<g transform="translate('+(45+90*i)+' 50) scale(.31)">'+motif([4,0,8,2][n],i%2?cream:red,i%2?red:cream,ink)+'</g>')+'</svg>'}
 const choices=document.querySelector('.choices');
-groups.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>pick(i);choices.append(b)});
+groups.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=e=>{pick(i);let el=document.querySelector('.poster');if(e.detail&&innerWidth<=850&&el.getBoundingClientRect().bottom>innerHeight)el.scrollIntoView({block:'center'})};choices.append(b)});
 function pick(n){
 current=(n+11)%11;stamp();
 const [name,full,title]=groups[current],num=String(current+1).padStart(2,'0'),[A,B,D]=[[ink,cream,red],[cream,red,ink],[red,ink,cream]][current%3];
@@ -265,7 +273,7 @@ type(32,192,title,26,526)
 type(32,270,sign||'На память о выставке',33,525,'#a63217','normal')
 rect(30,302,533,2,ink);type(31,345,'СУВЕНИР · НЕ ДЛЯ ВХОДА',15,340);type(490,345,'KIRUMA',16,86)
 type(622,53,'№  '+id+' / 11',18,152)
-t.save();t.translate(699,186);t.scale(.65,.65)
+t.save();t.translate(697,135);t.scale(.51,.51)
 const svg=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+motif(current,ink,cream,red)+'</svg>','image/svg+xml')
 function paintNode(node){
 t.save()
@@ -277,7 +285,10 @@ for(const c of node.children)paintNode(c)
 t.restore()
 }
 paintNode(svg.documentElement);t.restore()
-for(let x=622;x<775;x+=5)rect(x,309,(x*7+current)%4+1,36,ink)
+const code=["00000000000000000000000000000000000000000", "00000000000000000000000000000000000000000", "00000000000000000000000000000000000000000", "00000000000000000000000000000000000000000", "00001111111001011110111110010011111110000", "00001000001001100111110000100010000010000", "00001011101010100101011001100010111010000", "00001011101011110010100110011010111010000", "00001011101011000001011001010010111010000", "00001000001010011011101011001010000010000", "00001111111010101010101010101011111110000", "00000000000010101001000001110000000000000", "00001011111000111111011000001011111000000", "00001010010100000000100110010011011010000", "00001010001101001001101010100000101000000", "00000010000101111010100101100100111010000", "00000011011010011001001001000101110000000", "00000001010110111011100010010010010110000", "00000011101010100010001101100111100100000", "00000110010000110000101111110111011000000", "00001001101001011100011100110101100010000", "00000110100111000000110110110011011010000", "00001111101101111011010010101111101100000", "00001001100100101100111000011001111100000", "00000100011010011100100111101101110100000", "00001011100110000101001001010010000010000", "00001000101010110101110010000010111100000", "00001011000001011011001001111110111010000", "00001000111111100111011000111111100110000", "00000000000011011010000111011000101110000", "00001111111000001001001011011010101100000", "00001000001010110101000011111000111000000", "00001011101011100001001001001111110010000", "00001011101010100101100010111100110010000", "00001011101011100100001100100011010000000", "00001000001000000110100111100000101000000", "00001111111011101100111110111101000100000", "00000000000000000000000000000000000000000", "00000000000000000000000000000000000000000", "00000000000000000000000000000000000000000", "00000000000000000000000000000000000000000"];
+let start=697-code.length*1.5;
+rect(start,223,code.length*3,code.length*3,'#ffffff')
+code.forEach((row,j)=>{for(let k=0;k<row.length;k++)if(row[k]==='1')rect(start+k*3,223+j*3,3,3,ink)})
 for(let y=21;y<361;y+=13)rect(593,y,2,6,ink)
 t.globalCompositeOperation='destination-out'
 for(let y of [0,380]){t.beginPath();t.arc(594,y,19,0,Math.PI*2);t.fill()}
@@ -491,7 +502,7 @@ function paint(){
 }
 function exit3d(error=false){
  active=false;surface.hidden=true;origin=null
- mode.textContent=error?'Режим без 3D':'Осмотреться в 3D';mode.disabled=error
+ if(error)expand.focus({preventScroll:true});mode.textContent=error?'3D недоступно':'Осмотреться в 3D';mode.disabled=error
  state.textContent=error?'3D недоступно · показаны иллюстрации':'Иллюстрация · KIRUMA'
  selectRoom(room)
 }
